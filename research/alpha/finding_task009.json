@@ -1,0 +1,12 @@
+{
+  "title": "No strict #2..#12 cascade in high-bit mask families or BIP32/Electrum v1 weak-seed wallets; #5/#6 constant corrected",
+  "claim": "Both masking sides of the round-1 PRNG/hash families, a 65-phrase brainwallet dictionary, 1,219,644 BIP32 weak-seed combinations and 3,840 Electrum v1 combinations produce no strict #2..#12 cascade. Official BIP32 (6/6 paths) and Electrum old-seed vectors pass. A round-1 constant error (#5/#6 read as decimal 15/31 instead of hex 21/49) was corrected and all affected families rerun with 0 hits.",
+  "evidence_label": "REPRODUCED",
+  "details_md": "Mask scans: 8 family/mask combinations x 1,474,835 seeds = 11,798,680 seed-candidate evaluations, all hit lists empty. Brainwallet: 260 candidates, no full cascade; observed single-puzzle counts #2..#12 = 145,72,32,15,8,3,1,1,0,0,0 vs chance 130,65,32.5,16.25,8.1,4.1,2.0,1.0,0.5,0.25,0.13. BIP32: 33,879 seeds x 6 paths x 3 mappings x 2 masks = 1,219,644 combinations, 0 strict hits; per-puzzle counts match 1/2^(n-1) (e.g. #2 609,557 vs 609,822 expected; #12 596 vs 596). Electrum v1: 320 seeds x 2 chains x 3 mappings x 2 masks = 3,840 combinations, 0 strict hits. Random-seed control (6,000 trials) matches expected counts. The correction: the pinned CSV privkey column is hexadecimal, so #5=0x15=21 and #6=0x31=49; the earlier decimal values 15/31 made those checks impossible. Assertions now enforce bit_length(KNOWN[n])==n. See scripts/alpha_mask_variants.py, scripts/alpha_wallet_cascades.py, research/alpha/mask_variants.json, research/alpha/wallet_cascades.json, and research/alpha/report_task006_correction.json.",
+  "citations": [
+    "https://raw.githubusercontent.com/boulayo/bitcoin-puzzle-solver/main/data/puzzles.csv",
+    "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki",
+    "https://github.com/spesmilo/electrum"
+  ],
+  "task_id": "TASK-009"
+}

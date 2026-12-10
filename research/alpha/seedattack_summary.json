@@ -13,6 +13,23 @@
     11,
     12
   ],
+  "known_keys_hex": {
+    "1": "0x1",
+    "2": "0x3",
+    "3": "0x7",
+    "4": "0x8",
+    "5": "0x15",
+    "6": "0x31",
+    "7": "0x4c",
+    "8": "0xe0",
+    "9": "0x1d3",
+    "10": "0x202",
+    "11": "0x483",
+    "12": "0xa7b"
+  },
+  "constant_check": "all known keys satisfy bit_length(k)==n; the CSV privkey column is hexadecimal, so 0x15=21 and 0x31=49",
+  "correction_note": "Corrected rerun: the first 2026-12-10 run read CSV hex strings '15'/'31' as decimal and could not match #5/#6. See research/alpha/report_task006_correction.json.",
+  "low_bit_model": "k_n = 2^(n-1) | (s_n mod 2^(n-1))",
   "seed_space": "0..199999 + unix 1420070400..1421345234 (2015-01-01T00:00:00Z..2015-01-15T18:07:14Z)",
   "results": {
     "java_random": {
@@ -31,6 +48,6 @@
       "model": "SHA256(secret:i:sindex), low-bit mask, puzzles1..12"
     }
   },
-  "runtime_seconds": 110.9,
+  "runtime_seconds": 112.9,
   "interpretation": "hits==[] excludes ONLY these models/spaces; absence is not proof of secure generation."
 }

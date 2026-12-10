@@ -1,7 +1,7 @@
 {
   "title": "ECDSA signature audit of the 2019 exposure spend: RFC6979 nonces, no reuse (20 puzzle inputs)",
   "task_id": "TASK-008",
-  "target_id": 140,
+  "target_id": "140",
   "hypothesis_id": "H-G",
   "hypothesis": "The 2019 exposure transaction leaks or reuses ECDSA nonces, enabling recovery of one or more unsolved puzzle keys.",
   "assumptions": "Legacy P2PKH SIGHASH_ALL serialization per Bitcoin consensus; the public puzzle CSV private keys are valid (TASK-003); RFC6979 as implemented by libsecp256k1 (HMAC-SHA256, qlen=256); the 21st input (250,000 sat, address 1PvaqLq...) is not one of the 160 published puzzle addresses and is excluded from target scope.",
