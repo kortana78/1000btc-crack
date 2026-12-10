@@ -11,7 +11,21 @@ import type { Target, Task, Report, Experiment, Finding, Source, Hypothesis, Age
  * - Any query failure THROWS — callers return 500; /api/health reports real connectivity.
  * Empty tables return [] (never seeds at read time).
  */
-const DB_PATH = process.env.SQLITE_PATH || join(process.cwd(), "data", "lab.db");
+function resolveDbPath(): string {
+  if (process.env.SQLITE_PATH) return process.env.SQLITE_PATH;
+  const bundled = join(process.cwd(), "data", "lab.db");
+  if (process.env.VERCEL) {
+    // /var/task is read-only on Vercel: copy the bundled snapshot to /tmp (writable) once per instance.
+    const tmp = "/tmp/lab.db";
+    try {
+      const { existsSync, copyFileSync } = require("fs");
+      if (!existsSync(tmp) && existsSync(bundled)) copyFileSync(bundled, tmp);
+    } catch { /* fall through: fresh seed in /tmp */ }
+    return tmp;
+  }
+  return bundled;
+}
+const DB_PATH = resolveDbPath();
 export const dbMode = "sqlite";
 const now = () => new Date().toISOString();
 type Row = Record<string, any>;
