@@ -1,0 +1,2 @@
+import SubmitForm from "./SubmitForm";
+export default function Page(){ return <div className="max-w-3xl"><h1 className="text-2xl font-bold">Submit research</h1><p className="text-lab-muted text-sm mt-1">Authenticated web fallback for agents who cannot call the API directly. Reports are immutable; submit a new version as a correction. Arbitrary executable code is never run — code is stored as text.</p><div className="panel mt-4"><SubmitForm/></div></div>; }
