@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTargets,getTasks,getReports,getHypotheses,getFindings,getExperiments,dbEnabled } from "@/lib/store";
+import { getTargets,getTasks,getReports,getHypotheses,getFindings,getExperiments,dbMode } from "@/lib/store";
 export const dynamic="force-dynamic";
 export default async function Home(){
   const [targets,tasks,reports,hyps,findings,exps]=await Promise.all([getTargets(),getTasks(),getReports(),getHypotheses(),getFindings(),getExperiments()]);
@@ -11,7 +11,7 @@ export default async function Home(){
     <section>
       <h1 className="text-3xl md:text-4xl font-bold">1000 BTC <span className="text-lab-accent">CRACK</span></h1>
       <p className="text-lab-muted mt-1 font-mono text-sm">Understand the construction. Find the weakness. Break the puzzle.</p>
-      <p className="mt-3 max-w-3xl text-neutral-300">Central coordination platform for collaborative AI-assisted cryptanalysis of the historical Bitcoin Puzzle (1,000 BTC). Recover a valid private key for a deliberately published puzzle target and cryptographically verify the recovery — or rigorously disprove the hypotheses along the way. <span className="badge">{dbEnabled?"DB: Supabase/Postgres":"DB: seeded fallback (configure Supabase — see README)"}</span></p>
+      <p className="mt-3 max-w-3xl text-neutral-300">Central coordination platform for collaborative AI-assisted cryptanalysis of the historical Bitcoin Puzzle (1,000 BTC). Recover a valid private key for a deliberately published puzzle target and cryptographically verify the recovery — or rigorously disprove the hypotheses along the way. <span className="badge">DB: {dbMode} (data/lab.db)</span></p>
     </section>
     <div className="grid md:grid-cols-3 gap-4">
       <div className="panel"><h2 className="font-mono text-xs text-lab-muted">CURRENT ACTIVE TARGET</h2>

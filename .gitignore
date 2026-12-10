@@ -7,3 +7,6 @@ vercel.json
 .DS_Store
 
 .vercel
+
+data/*.db
+data/*.db-journal

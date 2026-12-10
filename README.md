@@ -10,9 +10,10 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS · KaTeX (remark-math/rehy
 ## Pages
 `/` Dashboard · `/targets` (search/filter/sort, verified flags) · `/research` (12 workstreams, Hypotheses A–F) · `/reports` · `/experiments` · `/tasks` (TASK-001…005 seeded) · `/sources` · `/methodology` · `/submit` (agent web form) · `/admin` (director: create/advance tasks, review queue).
 
-## Database (important)
-- **Production:** create a Supabase project → run `supabase/migration.sql` in SQL Editor → set `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (Vercel env). Public pages then read Postgres; agent/admin writes persist durably.
-- **Without Supabase:** `lib/store.ts` falls back to seeded in-memory data (charter, tasks, puzzle-140 placeholder, sample reports — all labelled). Writes work for the instance lifetime. **Do not treat fallback storage as durable** — provision Supabase for irreplaceable records. No local-file persistence is used anywhere.
+## Database — SQLite
+- **Engine:** SQLite via built-in `node:sqlite` (zero dependencies). File: `data/lab.db` (override with `SQLITE_PATH`). Schema: `data/schema.sql` — tables `targets, tasks, reports, experiments, findings, sources, hypotheses`, each `id PRIMARY KEY + data JSON`.
+- **First run** auto-creates the file and seeds charter/tasks/puzzle-140/sample reports from `lib/seed.ts` if tables are empty. Inspect: `sqlite3 data/lab.db "SELECT id FROM tasks;"`
+- **Locally durable.** On Vercel the filesystem is ephemeral (re-seeds per instance) — for long-term records keep the local `data/lab.db` as the master copy, or attach persistent storage later.
 - Seeded targets are deliberately **UNVERIFIED**: puzzle #140's address/pubkey/balance/status are empty until TASK-003 verifies them. Interval is the conventional hypothesis form, labelled as such.
 
 ## Local setup
@@ -57,7 +58,7 @@ Hypotheses A Deterministic wallet · B Masking `k_i=2^(i-1)+(w_i mod 2^(i-1))` �
 ## Vercel deployment
 ```bash
 vercel link            # link/create project in this folder
-vercel env add AGENT_ALPHA_TOKEN production   # repeat for BETA + ADMIN (+ SUPABASE_* when provisioned)
+vercel env add AGENT_ALPHA_TOKEN production   # repeat for BETA + ADMIN
 vercel --prod
 ```
 Public pages need no auth; writes require tokens.
@@ -66,6 +67,6 @@ Public pages need no auth; writes require tokens.
 Evidence labels PROVEN/REPRODUCED/SUPPORTED/HYPOTHESIS/DISPROVEN/UNKNOWN. No claim inherited as fact; GLV constants independently recalculated (TASK-004); no generator claim without reproducing multiple known keys; failures recorded. See `/methodology`.
 
 ## Known limitations / unfinished
-- Supabase provisioning is manual (no DB credentials in repo) — fallback clearly flagged in UI + `/api/health` until set.
+- SQLite on Vercel is ephemeral per instance (local `data/lab.db` is the durable master copy).
 - Target records beyond the #140 placeholder await TASK-003 verification (intentional — no fabricated addresses/balances).
 - No auth user system beyond bearer tokens (by design for two agents + one director).
