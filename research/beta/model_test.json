@@ -1,0 +1,36 @@
+{
+  "puzzle": 65,
+  "results": {
+    "Jumps1": {
+      "all_even": true,
+      "min_ok": true,
+      "max_ok": true
+    },
+    "Jumps2": {
+      "all_even": true,
+      "min_ok": true,
+      "max_ok": true
+    },
+    "Jumps3": {
+      "all_even": true,
+      "min_ok": true,
+      "max_ok": true
+    },
+    "tame_wild_equal": {
+      "points_equal": true,
+      "neg_gPriv_recovers_shifted": true,
+      "final_key_after_minus_x32": true
+    },
+    "wild_wild_negated": {
+      "points_negated_equal": true,
+      "recovered_shifted_key_ok": true,
+      "final_key_ok": true
+    },
+    "dp_mask_test": {
+      "trials": 20000,
+      "hits": 0,
+      "expected_16bit": 0.30517578125
+    },
+    "all_ok": true
+  }
+}
