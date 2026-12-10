@@ -1,0 +1,12 @@
+{
+  "title": "2019 exposure signatures are RFC6979-deterministic; no nonce-reuse shortcut to #140–#160",
+  "claim": "All 15 known-key inputs of tx 17e4e323… use RFC6979 deterministic ECDSA nonces; the 21 input r-values are unique. The signature side channel is closed for this transaction and H-G is disproven for it.",
+  "evidence_label": "REPRODUCED",
+  "details_md": "Recovered k = (z + r d) / s mod n for the 15 puzzle-key inputs with public private keys (#65..#135). All 15 verify kG.x ≡ r and match RFC6979 up to low-s sign (5 exact, 10 k = n − k_RFC6979). No duplicate r among all 21 inputs; all nonces 249–256 bits. The five unsolved inputs (#140,#145,#150,#155,#160) are in the same tx and consistent with the same signer, but their RFC6979 nonces cannot be computed without their private keys. A 21st input (250,000 sat, non-puzzle address) was excluded from scope. See research/alpha/nonce_audit.json and scripts/alpha_nonce_audit.py.",
+  "citations": [
+    "https://blockstream.info/tx/17e4e323cfbc68d7f0071cad09364e8193eedf8fefbcbd8a21b4b65717a4b3d3",
+    "https://datatracker.ietf.org/doc/html/rfc6979",
+    "https://github.com/bitcoin-core/secp256k1"
+  ],
+  "task_id": "TASK-008"
+}

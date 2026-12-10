@@ -9,10 +9,17 @@ Output: research/alpha/seedattack_summary.json. Negatives exclude ONLY these spa
 import hashlib, json, time
 from pathlib import Path
 
-KNOWN = {1:1, 2:3, 3:7, 4:8, 5:15, 6:31, 7:0x4c, 8:0xe0, 9:0x1d3, 10:0x202, 11:0x483, 12:0xa7b}
+# Known keys 1..12 are the publicly validated solved keys (Alpha TASK-003 pinned
+# dataset). Values are int(privkey,16) from the CSV: the CSV strings "15" and
+# "31" are HEX, i.e. 21 and 49 decimal. Assert the expected bit length so a
+# decimal/hex transcription error cannot silently poison a run again.
+KNOWN = {1: 1, 2: 3, 3: 7, 4: 8, 5: 0x15, 6: 0x31, 7: 0x4C, 8: 0xE0, 9: 0x1D3,
+         10: 0x202, 11: 0x483, 12: 0xA7B}
+assert all(k.bit_length() == n for n, k in KNOWN.items()), "KNOWN key bit-length mismatch"
+TARGETS = {n: KNOWN[n] for n in range(2, 13)}
 def mask(s, n): return (1 << (n - 1)) | (s % (1 << (n - 1))) if n >= 2 else 1
 
-SEEDS = list(range(200000)) + list(range(1420070400, 1421345235))  # 2015-01-01 .. block339085 ts
+SEEDS = list(range(200000)) + list(range(1420070400, 1421345235))  # 2015-01-01T00:00Z .. 2015-01-15T18:07:14Z
 
 # --- A) Java Random ---
 class JavaRandom:
@@ -51,7 +58,12 @@ for mode in ("s:i", "i:s"):
     results[f"hash_counter_{mode}"] = {"seeds_tried": len(SEEDS), "hits": h, "model": f"SHA256(secret:{mode}index), low-bit mask, puzzles1..12"}
     print(mode, "done", len(h), round(time.time() - t1, 1), "s", flush=True)
 
-out = {"known_puzzles": list(range(1, 13)), "seed_space": "0..199999 + unix 1420070400..1421345234 (2015-01-01..2015-01-15T11:07Z)",
+out = {"known_puzzles": list(range(1, 13)),
+       "known_keys_hex": {str(n): hex(k) for n, k in KNOWN.items()},
+       "constant_check": "all known keys satisfy bit_length(k)==n; the CSV privkey column is hexadecimal, so 0x15=21 and 0x31=49",
+       "correction_note": "Corrected rerun: the first 2026-12-10 run read CSV hex strings '15'/'31' as decimal and could not match #5/#6. See research/alpha/report_task006_correction.json.",
+       "low_bit_model": "k_n = 2^(n-1) | (s_n mod 2^(n-1))",
+       "seed_space": "0..199999 + unix 1420070400..1421345234 (2015-01-01T00:00:00Z..2015-01-15T18:07:14Z)",
        "results": results, "runtime_seconds": round(time.time() - t0, 1),
        "interpretation": "hits==[] excludes ONLY these models/spaces; absence is not proof of secure generation."}
 Path("research/alpha/seedattack_summary.json").write_text(json.dumps(out, indent=2))

@@ -1,0 +1,10 @@
+{
+  "title": "No simple cross-key recurrence links the known puzzle keys; #140 is not a bit-extension of #135",
+  "claim": "The 83 known puzzle keys do not satisfy a constant difference, constant ratio, constant XOR, bit-prefix/suffix extension, or first-two-pair affine recurrence, either consecutively or at five-step spacing. #140 cannot be predicted from #135 by these relations.",
+  "evidence_label": "REPRODUCED",
+  "details_md": "Consecutive pairs (#1..#70): 69/69 unique differences, 68/69 unique ratios, 69/69 unique XORs; bit extension matches only #1->#2 and #2->#3; affine fit a=2,b=1 fails at the third pair. Five-step pairs (#1..#135): 78/78 unique differences, ratios and XORs; bit extension matches 2/78 (high) and 1/78 (low); affine fit fails. The 16/69 small consecutive differences are a magnitude artifact of puzzles #1..#16, not a recurrence. See scripts/alpha_key_relations.py and research/alpha/key_relations.json.",
+  "citations": [
+    "https://raw.githubusercontent.com/boulayo/bitcoin-puzzle-solver/main/data/puzzles.csv"
+  ],
+  "task_id": "TASK-010"
+}

@@ -1,0 +1,96 @@
+{
+  "known_puzzles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "low_bit_model": "k_n = 2^(n-1) | (s_n mod 2^(n-1))",
+  "high_bit_model": "k_n = 2^(n-1) | top(n-1) bits of s_n",
+  "seed_space": "int 0..199999 + unix 1420070400..1421345234 (2015-01-01T00:00:00Z..2015-01-15T18:07:14Z)",
+  "results": {
+    "python_mt19937_mask_low": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 61.5
+    },
+    "python_mt19937_mask_high": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 50.4
+    },
+    "java_random_mask_low": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 65.0
+    },
+    "java_random_mask_high": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 80.8
+    },
+    "hash_counter_s:i_mask_low": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 34.9
+    },
+    "hash_counter_s:i_mask_high": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 45.9
+    },
+    "hash_counter_i:s_mask_low": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 50.3
+    },
+    "hash_counter_i:s_mask_high": {
+      "hits": [],
+      "seeds_tried": 1474835,
+      "runtime_s": 38.2
+    },
+    "brainwallet_dictionary": {
+      "phrases_tried": 65,
+      "single_key_match_counts_by_puzzle": {
+        "2": 145,
+        "3": 72,
+        "4": 32,
+        "5": 15,
+        "6": 8,
+        "7": 3,
+        "8": 1,
+        "9": 1,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "candidates_matching_more_than_one_puzzle": 89,
+      "expected_chance_rate_per_candidate": {
+        "2": "1/2",
+        "3": "1/4",
+        "4": "1/8",
+        "5": "1/16",
+        "6": "1/32",
+        "7": "1/64",
+        "8": "1/128",
+        "9": "1/256",
+        "10": "1/512",
+        "11": "1/1024",
+        "12": "1/2048"
+      },
+      "single_match_note": "Single masked matches occur at chance rates (e.g. 50% for puzzle #2) and are not hits; only a full #2..#12 cascade counts.",
+      "phrase_counter_cascade_hits": [],
+      "model": "SHA256(passphrase) / SHA256(SHA256(passphrase)) per puzzle; phrase-counter cascades SHA256(phrase:i) and SHA256(i:phrase), both masks"
+    }
+  },
+  "runtime_seconds": 427.2,
+  "interpretation": "hits==[] excludes ONLY these models/spaces/sides; absence is not proof of secure generation."
+}

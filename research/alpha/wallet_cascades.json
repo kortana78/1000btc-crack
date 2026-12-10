@@ -1,0 +1,182 @@
+{
+  "model": "H-H deterministic-wallet cascade from weak seeds, both masking sides",
+  "known_puzzles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "low_bit_model": "k_n = 2^(n-1) | (s_n mod 2^(n-1))",
+  "high_bit_model": "k_n = 2^(n-1) | top(n-1) bits of s_n",
+  "ec_backend": "coincurve",
+  "test_vectors": {
+    "bip32": {
+      "ok": true,
+      "vectors": [
+        {
+          "path": "m",
+          "match": true
+        },
+        {
+          "path": "m/0'",
+          "match": true
+        },
+        {
+          "path": "m/0'/1",
+          "match": true
+        },
+        {
+          "path": "m/0'/1/2'",
+          "match": true
+        },
+        {
+          "path": "m/0'/1/2'/2",
+          "match": true
+        },
+        {
+          "path": "m/0'/1/2'/2/1000000000",
+          "match": true
+        }
+      ],
+      "source": "BIP-0032 test vector 1 (seed 000102030405060708090a0b0c0d0e0f)"
+    },
+    "electrum_v1": {
+      "ok": true,
+      "master_mpk": "e9d4b7866dd1e91c862aebf62a49548c7dbf7bcc6e4b7b8c9da820c7737968df9c09d5a3e271dc814a29981f81b3faaf2737b551ef5dcc6189cf0f8252c442b3",
+      "receiving_0": "1FJEEB8ihPMbzs2SkLmr37dHyRFzakqUmo",
+      "change_0": "1KRW8pH6HFHZh889VDq6fEKvmrsmApwNfe",
+      "expected": {
+        "master_mpk": "e9d4b7866dd1e91c862aebf62a49548c7dbf7bcc6e4b7b8c9da820c7737968df9c09d5a3e271dc814a29981f81b3faaf2737b551ef5dcc6189cf0f8252c442b3",
+        "receiving_0": "1FJEEB8ihPMbzs2SkLmr37dHyRFzakqUmo",
+        "change_0": "1KRW8pH6HFHZh889VDq6fEKvmrsmApwNfe"
+      },
+      "source": "Electrum tests/test_wallet_vertical.py::test_electrum_seed_old (official old-seed vector)"
+    }
+  },
+  "seed_spaces": {
+    "bip32": "10,000 integer strings; 1,096 dates x 4 formats; 1,489 hourly unix timestamps (2014-12-01..2015-02-01); 65 phrases; 2,000 MT19937 randbytes(32) variants; each text source also tested as SHA256 and SHA256d preimage, raw only when 16-64 bytes; receiving and change paths",
+    "electrum_v1": "40 integer strings; 60 phrases; 24 months x 2 date formats; 12 MT19937 randbytes(16); each source mapped to a 128-bit seed via MD5 or SHA256[:16]; receiving and change chains"
+  },
+  "results": {
+    "bip32": {
+      "seeds_tried": 33879,
+      "paths": [
+        "m/0'",
+        "m/0'/0",
+        "m/0'/1",
+        "m/0",
+        "m/44'/0'/0'/0",
+        "m/44'/0'/0'/1"
+      ],
+      "mappings": [
+        "puzzle=n-2",
+        "puzzle=n-1",
+        "puzzle=n"
+      ],
+      "strict_hits": [],
+      "single_puzzle_match_counts": {
+        "2": 609557,
+        "3": 305228,
+        "4": 152321,
+        "5": 76282,
+        "6": 38066,
+        "7": 19028,
+        "8": 9469,
+        "9": 4773,
+        "10": 2323,
+        "11": 1135,
+        "12": 596
+      },
+      "expected_single_match_probability": {
+        "2": "1/2",
+        "3": "1/4",
+        "4": "1/8",
+        "5": "1/16",
+        "6": "1/32",
+        "7": "1/64",
+        "8": "1/128",
+        "9": "1/256",
+        "10": "1/512",
+        "11": "1/1024",
+        "12": "1/2048"
+      },
+      "runtime_s": 401.9
+    },
+    "electrum_v1": {
+      "seeds_tried": 320,
+      "derivation": "Electrum 1.x stretch_key(100k SHA256) + SHA256d(index:change:||mpk); receiving and change chains",
+      "mappings": [
+        "puzzle=n-2",
+        "puzzle=n-1",
+        "puzzle=n"
+      ],
+      "strict_hits": [],
+      "single_puzzle_match_counts": {
+        "2": 1915,
+        "3": 982,
+        "4": 478,
+        "5": 266,
+        "6": 127,
+        "7": 43,
+        "8": 29,
+        "9": 11,
+        "10": 8,
+        "11": 2,
+        "12": 1
+      },
+      "expected_single_match_probability": {
+        "2": "1/2",
+        "3": "1/4",
+        "4": "1/8",
+        "5": "1/16",
+        "6": "1/32",
+        "7": "1/64",
+        "8": "1/128",
+        "9": "1/256",
+        "10": "1/512",
+        "11": "1/1024",
+        "12": "1/2048"
+      },
+      "runtime_s": 161.7
+    }
+  },
+  "calibration_random_seeds": {
+    "trials": 6000,
+    "single_puzzle_match_counts": {
+      "2": 2961,
+      "3": 1451,
+      "4": 762,
+      "5": 376,
+      "6": 180,
+      "7": 95,
+      "8": 42,
+      "9": 25,
+      "10": 5,
+      "11": 5,
+      "12": 6
+    },
+    "expected_counts": {
+      "2": 3000.0,
+      "3": 1500.0,
+      "4": 750.0,
+      "5": 375.0,
+      "6": 187.5,
+      "7": 93.8,
+      "8": 46.9,
+      "9": 23.4,
+      "10": 11.7,
+      "11": 5.9,
+      "12": 2.9
+    }
+  },
+  "interpretation": "A strict hit requires all of puzzles #2..#12 to match from one seed/path/mapping/mask. No strict hit means these bounded weak-seed wallet spaces are excluded; it is not proof that the puzzle keys are secure or that no other seed exists. Single-puzzle matches at the rate 1/2^(n-1) are expected chance matches (see calibration), not evidence.",
+  "runtime_seconds": 567.0
+}
