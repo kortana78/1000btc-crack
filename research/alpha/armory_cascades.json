@@ -1,0 +1,13 @@
+{
+  "model": "Armory chained-key: k'= (chaincode XOR SHA256d(pub)) * k mod n; chaincode=HMAC-SHA256(SHA256d(root),'Derive Chaincode from Root Key')",
+  "source": "etotheipi/BitcoinArmory @2a6fc53 cppForSwig/EncryptionUtils.cpp:719-843; armoryengine/ArmoryUtils.py:1832,3423-3425",
+  "validation": {
+    "uncompressed_two_path_ok": true,
+    "compressed_two_path_ok": true
+  },
+  "seed_space": "ints 0..99999 BE+LE roots; hourly unix 1417392000..1422758400 BE; 65 phrases as SHA256/SHA256d roots",
+  "evaluations": 1612936,
+  "strict_hits": [],
+  "runtime_seconds": 13899.1,
+  "interpretation": "hits==[] excludes ONLY these weak-root spaces/encodings/offsets/sides; absence is not proof of secure generation. Armory normally generates a random 256-bit root \u2014 weak roots are the only searchable hypothesis."
+}
