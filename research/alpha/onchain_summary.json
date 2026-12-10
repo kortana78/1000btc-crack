@@ -1,0 +1,98 @@
+{
+  "140": {
+    "puzzle": 140,
+    "address": "1QKBaU6WAeycb3DbKbLBkX7vJiaS8r42Xo",
+    "dataset_pubkey": "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640",
+    "funded_sat": 1400003880,
+    "spent_sat": 1000,
+    "balance_sat_chain_plus_mempool": 1400002880,
+    "balance_btc": 14.0000288,
+    "tx_count": 9,
+    "status_inferred": "FUNDED_NOT_DRAINED",
+    "spending_txs_from_this_address": [
+      {
+        "txid": "17e4e323cfbc68d7f0071cad09364e8193eedf8fefbcbd8a21b4b65717a4b3d3",
+        "block_height": 578732,
+        "pubkeys_in_scriptsig": [
+          "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640"
+        ]
+      }
+    ],
+    "exposure_pubkey_matches_dataset": true
+  },
+  "135": {
+    "puzzle": 135,
+    "address": "16RGFo6hjq9ym6Pj7N5H7L1NR1rVPJyw2v",
+    "dataset_pubkey": "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16",
+    "funded_sat": 1350004408,
+    "spent_sat": 1350004408,
+    "balance_sat_chain_plus_mempool": 0,
+    "balance_btc": 0.0,
+    "tx_count": 10,
+    "status_inferred": "SPENT/DRAINED",
+    "spending_txs_from_this_address": [
+      {
+        "txid": "840d3ed5183fd1309c364d5f5a71a9686e78b24ec2e8a502062fc5a9258a9ba7",
+        "block_height": 960138,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "840d3ed5183fd1309c364d5f5a71a9686e78b24ec2e8a502062fc5a9258a9ba7",
+        "block_height": 960138,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "840d3ed5183fd1309c364d5f5a71a9686e78b24ec2e8a502062fc5a9258a9ba7",
+        "block_height": 960138,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "817535430c600810080662dd425a2e335f771effd950d28fc443bce4a92fa812",
+        "block_height": 959946,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "817535430c600810080662dd425a2e335f771effd950d28fc443bce4a92fa812",
+        "block_height": 959946,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "817535430c600810080662dd425a2e335f771effd950d28fc443bce4a92fa812",
+        "block_height": 959946,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      },
+      {
+        "txid": "17e4e323cfbc68d7f0071cad09364e8193eedf8fefbcbd8a21b4b65717a4b3d3",
+        "block_height": 578732,
+        "pubkeys_in_scriptsig": [
+          "02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16"
+        ]
+      }
+    ],
+    "exposure_pubkey_matches_dataset": true
+  },
+  "71": {
+    "puzzle": 71,
+    "address": "1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
+    "dataset_pubkey": null,
+    "funded_sat": 710198116,
+    "spent_sat": 0,
+    "balance_sat_chain_plus_mempool": 710198116,
+    "balance_btc": 7.10198116,
+    "tx_count": 75,
+    "status_inferred": "FUNDED_NOT_DRAINED",
+    "spending_txs_from_this_address": []
+  }
+}

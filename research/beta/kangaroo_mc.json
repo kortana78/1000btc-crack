@@ -1,0 +1,25 @@
+{
+  "2^16": {
+    "trials_ok": 200,
+    "trials_requested": 200,
+    "mean_steps_over_sqrtN": 2.4827734375,
+    "median_steps_over_sqrtN": 2.33203125
+  },
+  "2^20": {
+    "trials_ok": 100,
+    "trials_requested": 100,
+    "mean_steps_over_sqrtN": 2.473173828125,
+    "median_steps_over_sqrtN": 2.29150390625
+  },
+  "2^22": {
+    "trials_ok": 50,
+    "trials_requested": 50,
+    "mean_steps_over_sqrtN": 2.39029296875,
+    "median_steps_over_sqrtN": 2.253173828125
+  },
+  "theory_reference": {
+    "classic_proven": 2.0,
+    "negation_empirical_RCKangaroo": 1.15,
+    "note": "simulation is unoptimized single-trail classic kangaroo; negation quotient effect is curve-level (TASK-002), not modelled here"
+  }
+}
