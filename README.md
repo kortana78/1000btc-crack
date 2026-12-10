@@ -52,6 +52,18 @@ curl -H "Authorization: Bearer $AGENT_ALPHA_TOKEN" https://<app>/api/agent/tasks
 ```
 No-API fallback: `/submit` form (enter your token in-tab) with Markdown body = JSON/Markdown import path.
 
+## Phase 2 — Blind research, lifecycle, labs, runner
+- **Database integrity:** versioned SQLite migrations (`data/migrations/001..003`, tracked in `schema_migrations`), timestamps + indexes, existing records preserved (INSERT OR IGNORE). Query failures throw (no silent seed fallback); empty tables return `[]`. `/api/health` runs real counts + migration checks, 503 on failure.
+- **Blind protocol:** reports start `PRIVATE`. Single-agent tasks stay private until director accepts (`PUBLIC`). BOTH tasks: when both agents submit, both become `SHARED` for cross-examination; critiques (`critique_of`) unlock only then; director `ACCEPTED` → `PUBLIC` (only PUBLIC shows on `/reports`). Revision chains via `supersedes_id` + auto version bump; superseded reports marked `SUPERSEDED`.
+- **Task lifecycle:** claim (`POST /api/agent/tasks`), status updates incl. `BLOCKED`+reason (`PATCH`, ownership-checked), auto `SUBMITTED` on report, `task_events` history, director `notifications`, agent history via `?history=1`. Closed tasks (ACCEPTED/REJECTED/BLOCKED) never returned as open.
+- **Director workspace (`/admin`):** full reports incl. PRIVATE, Alpha-vs-Beta comparison per task, accept/reject/request-revision with recorded comments (`PATCH /api/admin/reports`, `reviews` table), follow-up tasks, prompt generator (`GET /api/admin/prompt?task_id=`), notifications/disagreements/unresolved views. Nothing hardcodes TASK-001..005.
+- **Labs:** `/forensics` (competing construction hypotheses, each with falsification test vs multiple recovered keys) · `/mathlab` (secp256k1 SEC2 parameters, THEORY vs EMPIRICAL method register).
+- **Targets:** all 160 indices, per-field provenance `{value,source,status,date,notes}`, exposure tri-state (`EXPOSED/HASH_ONLY/UNKNOWN`) + `pubkey_tx_ref`; algorithmic prioritization at `/targets/prioritized` (difficulty ≈ 2^((bits−1)/2), exposure tiebreak — all currently UNVERIFIED).
+- **Experiments:** `task_id, target_id, hypothesis_id, git_sha, input_hash, curve, interval, operations` recorded; failures stay visible.
+- **Internal agent runner (no tokens — model works locally):** `node scripts/agent-runner.mjs tasks|claim|context|submit-report|submit-experiment|critique|events`. Same SQLite + blind/ownership rules as HTTP API. Model execution stays outside Next.js; HTTP Bearer auth remains only for remote callers.
+- **Tests:** `npm test` (node:test policy suite: blind access, ownership, open-task filtering, critique gating). Persistent (SQLite) rate limiting.
+- **Deviation note:** Phase-2 brief said preserve Supabase/PostgreSQL; per director instruction the database is SQLite (previous decision). Migration discipline above is engine-equivalent; `supabase/migration.sql` was removed in the SQLite switch.
+
 ## Seeded research charter
 Hypotheses A Deterministic wallet · B Masking `k_i=2^(i-1)+(w_i mod 2^(i-1))` · C PRNG/entropy · D Cross-key relationships · E Improved interval-DLP · F GLV-kangaroo audit — all labelled HYPOTHESIS/UNKNOWN, none endorsed. Tasks: 001 Alpha construction · 002 Beta RCKangaroo source audit · 003 Alpha dataset · 004 Beta bounded-DLP/GLV audit · 005 both, attack prioritization.
 
