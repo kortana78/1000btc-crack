@@ -84,8 +84,14 @@ try {
     const row = { agent, id: `EXP-${agent}-${Date.now()}`, date: now().slice(0, 10), title: d.title || "Experiment", task_id: d.task_id, target_id: d.target_id || null, hypothesis_id: d.hypothesis_id || null, hypothesis: d.hypothesis || "", assumptions: d.assumptions || "", input_data: d.input_data || "", input_hash: d.input_hash || "", code_ref: d.code_ref || "", git_sha: d.git_sha || "", curve: d.curve || "", interval: d.interval || "", operations: d.operations || "", expected: d.expected || "", actual: d.actual || "", environment: d.environment || "", runtime: d.runtime || "", verification: d.verification || "", result: d.result || "INCONCLUSIVE", simulated: d.simulated !== false, reproduction: d.reproduction || "" };
     put("experiments", row); event(d.task_id, agent, "EXPERIMENT_SUBMITTED", `${row.id} ${row.result}`); notify("EXPERIMENT_SUBMITTED", `${agent} ${row.id} (${row.result})`, d.task_id);
     console.log(JSON.stringify({ ok: true, experiment: row }));
+  } else if (cmd === "submit-finding") {
+    const agent = a1; const d = readJson(a2);
+    if (d.task_id) { const t = get("tasks", d.task_id); if (!t) throw new Error("Unknown task_id"); if (!assigned(t, agent)) throw new Error("Task not assigned to agent"); }
+    const row = { id: `FND-${agent}-${Date.now()}`, agent, title: d.title, claim: d.claim, evidence_label: d.evidence_label || "HYPOTHESIS", details_md: d.details_md || "", citations: d.citations || [], visibility: "PRIVATE", task_id: d.task_id || null, created_at: now().slice(0, 10) };
+    put("findings", row); notify("FINDING_SUBMITTED", `${agent} finding ${row.id}: ${row.title}`, row.task_id);
+    console.log(JSON.stringify({ ok: true, finding: row }));
   } else if (cmd === "events") {
     const rows = a1 ? db.prepare(`SELECT data FROM task_events WHERE task_id=? ORDER BY created_at`).all(a1) : db.prepare(`SELECT data FROM task_events ORDER BY created_at DESC LIMIT 50`).all();
     console.log(JSON.stringify(rows.map(r => JSON.parse(r.data)), null, 2));
-  } else { console.error("commands: tasks|claim|context|submit-report|submit-experiment|critique|events"); process.exit(2); }
+  } else { console.error("commands: tasks|claim|context|submit-report|submit-experiment|submit-finding|critique|events"); process.exit(2); }
 } catch (e) { console.error(JSON.stringify({ ok: false, error: e.message })); process.exit(1); }
