@@ -1,0 +1,75 @@
+{
+  "beta_cube_root_of_unity_mod_p": true,
+  "lambda_cube_root_of_unity_mod_n": true,
+  "psi_is_lambda_scaling": true,
+  "paper_arithmetic": {
+    "1.15/sqrt3": 0.6639528095680696,
+    "abstract_reduction_pct": 42.264973081037425,
+    "S4.2_net_speedup_x": 1.5588457268119895,
+    "S4.2_implied_K": 0.7377253439645218,
+    "S5.2_net_speedup_x": 1.2366842766041783,
+    "S5.2_implied_K": 0.9299058957535988,
+    "readme_K0.72_reduction_pct": 37.39130434782608,
+    "readme_K0.72_with_28.6pct_overhead_K": 0.92592
+  },
+  "toy_interval_class_test": {
+    "q": 2147483647,
+    "interval_width": 1048576,
+    "set_sizes": [
+      19811,
+      19819
+    ],
+    "raw_intersection": 337,
+    "canonical_intersection": 338,
+    "extra_canonical_collisions": 1,
+    "expected_raw_random": 381.4697265625,
+    "expected_extra_canonical_random": 1.1175870900589913,
+    "note": "Sets are random interval subsets (walk positions are interval-confined in any directional kangaroo). Canonical matching adds ~0 collisions vs the raw overlap \u2014 no sqrt(3) gain."
+  },
+  "per_step_canonicalization_survival_in_interval": [
+    1.0,
+    0.3345,
+    0.1177,
+    0.0428,
+    0.0145,
+    0.0037,
+    0.0015,
+    0.0005,
+    0.0003
+  ],
+  "toy_lambda": 1513477735,
+  "ops_table": {
+    "classic_proven_2.0": {
+      "puzzle_71": 68719476736.0,
+      "puzzle_135": 2.9514790517935283e+20,
+      "puzzle_140": 1.6696086816425962e+21
+    },
+    "negation_RCKangaroo_empirical_1.15": {
+      "puzzle_71": 39513699123.2,
+      "puzzle_135": 1.6971004547812786e+20,
+      "puzzle_140": 9.600249919444927e+20
+    },
+    "paper_claim_0.66": {
+      "puzzle_71": 22814866276.352,
+      "puzzle_135": 9.798910451954514e+19,
+      "puzzle_140": 5.54310082305342e+20
+    },
+    "paper_claim_0.72": {
+      "puzzle_71": 24739011624.96,
+      "puzzle_135": 1.0625324586456701e+20,
+      "puzzle_140": 6.010591253913346e+20
+    },
+    "paper_S5.2_implied_0.93": {
+      "puzzle_71": 31954556682.24,
+      "puzzle_135": 1.3724377590839907e+20,
+      "puzzle_140": 7.763680369638073e+20
+    },
+    "gaudry_schost_GLV_2D_0.985_theory": {
+      "puzzle_71": 33844342292.48,
+      "puzzle_135": 1.4536034330083126e+20,
+      "puzzle_140": 8.222822757089786e+20
+    }
+  },
+  "bruteforce_hash_only_puzzle71_expected_trials": 5.902958103587057e+20,
+  "prob_lambda_maps_interval240_into_interval140": "2^-117 = 6.02e-36 per point (puzzle #140 scale)"
+}
