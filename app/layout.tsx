@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 export const metadata={title:"1000 BTC CRACK — Bitcoin Puzzle Cryptanalysis Lab",description:"Understand the construction. Find the weakness. Break the puzzle."};
-const nav:[string,string][]=[["/","Dashboard"],["/targets","Targets"],["/research","Research"],["/reports","Reports"],["/experiments","Experiments"],["/tasks","Task Center"],["/sources","Sources"],["/methodology","Methodology"],["/submit","Submit"],["/admin","Admin"]];
+const nav:[string,string][]=[["/","Dashboard"],["/targets","Targets"],["/targets/prioritized","Prioritization"],["/forensics","Construction Forensics"],["/mathlab","Math Attack Lab"],["/research","Research"],["/reports","Reports"],["/experiments","Experiments"],["/tasks","Task Center"],["/sources","Sources"],["/methodology","Methodology"],["/submit","Submit"],["/admin","Director"]];
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en"><body className="font-sans min-h-screen">
     <header className="border-b border-lab-line sticky top-0 bg-black/90 backdrop-blur z-10">
