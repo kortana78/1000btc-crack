@@ -8,7 +8,7 @@
   "input_data": "https://raw.githubusercontent.com/boulayo/bitcoin-puzzle-solver/main/data/puzzles.csv (83 known keys, 83 key fingerprints)",
   "input_hash": "source_csv_sha256=a07a2a26b51c922f25cd1277e6cc2b138e00b56889c6d717ea84df001b926c6e",
   "code_ref": "scripts/alpha_key_relations.py",
-  "git_sha": "repository commit adding research/alpha/experiment_task010.json",
+  "git_sha": "commit adding TASK-010 artifacts (see git log)",
   "curve": "secp256k1 (n = order)",
   "interval": "n/a (cross-key recurrence audit)",
   "operations": "69 consecutive pairs x 7 relation families + 78 five-step pairs x 7 relation families; affine recurrence fitted on the first two pairs of each family and tested on all remaining pairs",
