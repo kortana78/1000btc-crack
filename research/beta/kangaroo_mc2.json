@@ -1,0 +1,35 @@
+{
+  "2^16": {
+    "t": 10,
+    "mean_jump": 102.3,
+    "target_mean": 128.0,
+    "trials_ok": 200,
+    "trials_requested": 200,
+    "mean_steps_over_sqrtN": 2.98734375,
+    "median_steps_over_sqrtN": 2.845703125
+  },
+  "2^20": {
+    "t": 13,
+    "mean_jump": 630.0769230769231,
+    "target_mean": 512.0,
+    "trials_ok": 100,
+    "trials_requested": 100,
+    "mean_steps_over_sqrtN": 2.529619140625,
+    "median_steps_over_sqrtN": 2.296875
+  },
+  "2^22": {
+    "t": 14,
+    "mean_jump": 1170.2142857142858,
+    "target_mean": 1024.0,
+    "trials_ok": 50,
+    "trials_requested": 50,
+    "mean_steps_over_sqrtN": 2.3038671875,
+    "median_steps_over_sqrtN": 2.17236328125
+  },
+  "baseline_uniform_TASK007": {
+    "2^16": 2.483,
+    "2^20": 2.473,
+    "2^22": 2.39
+  },
+  "note": "Powers-of-two jumps (Pollard's suggested family) vs uniform jumps at matched mean. Scalar abstraction only; no negation/DP/GPU modelling."
+}
